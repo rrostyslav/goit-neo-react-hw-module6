@@ -3,9 +3,13 @@ import Input from '@/components/Input';
 import Button from '@/components/Button';
 import { Formik, Field } from 'formik';
 import { nanoid } from 'nanoid';
+import { useDispatch } from 'react-redux';
+import { addContact } from '@/redux/contactsSlice';
 import validationSchema from './validation';
 
-export default function ContactForm({ onAddContact }) {
+export default function ContactForm() {
+  const dispatch = useDispatch();
+
   const handleAddContact = ({ name, number }, { resetForm }) => {
     const contact = {
       id: nanoid(),
@@ -13,7 +17,7 @@ export default function ContactForm({ onAddContact }) {
       number,
     };
 
-    onAddContact(contact);
+    dispatch(addContact(contact));
     resetForm();
   };
 

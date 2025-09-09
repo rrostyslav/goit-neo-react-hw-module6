@@ -2,8 +2,16 @@ import css from './Contact.module.css';
 import UserIcon from '@/assets/icons/user.svg?react';
 import PhoneIcon from '@/assets/icons/phone.svg?react';
 import Button from '@/components/Button';
+import { useDispatch } from 'react-redux';
+import { deleteContact } from '@/redux/contactsSlice';
 
-export default function Contact({ name, number, onDelete }) {
+export default function Contact({ id, name, number }) {
+  const dispatch = useDispatch();
+
+  const handleDelete = () => {
+    dispatch(deleteContact(id));
+  };
+
   return (
     <div className={css.container}>
       <div className={css.userInfo}>
@@ -17,7 +25,7 @@ export default function Contact({ name, number, onDelete }) {
         </div>
       </div>
       <div className={css.actions}>
-        <Button onClick={onDelete}>Delete</Button>
+        <Button onClick={handleDelete}>Delete</Button>
       </div>
     </div>
   );

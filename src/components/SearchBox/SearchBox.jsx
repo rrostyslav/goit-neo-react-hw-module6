@@ -1,13 +1,18 @@
 import Input from '@/components/Input';
+import { useSelector, useDispatch } from 'react-redux';
+import { changeFilter } from '@/redux/filtersSlice';
 
-export default function SearchBox({ value, onSearch }) {
+export default function SearchBox() {
+  const dispatch = useDispatch();
+  const filter = useSelector((state) => state.filters.name);
+
   const handleSearch = (e) => {
-    onSearch(e.target.value);
+    dispatch(changeFilter(e.target.value));
   };
 
   return (
     <Input
-      value={value}
+      value={filter}
       onChange={handleSearch}
       placeholder="Search"
       label="Find contacts by name"

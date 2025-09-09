@@ -1,16 +1,25 @@
 import css from './ContactList.module.css';
 import Contact from '@/components/Contact/index.js';
+import { useSelector } from 'react-redux';
 
-export default function ContactList({ contacts, onDelete }) {
+const selectFilteredContacts = (state) => {
+  const contacts = state.contacts.items;
+  const filter = state.filters.name.toLowerCase();
+
+  if (!filter) {
+    return contacts;
+  }
+
+  return contacts.filter((contact) => contact.name.toLowerCase().includes(filter));
+};
+
+export default function ContactList() {
+  const filteredContacts = useSelector(selectFilteredContacts);
+
   return (
     <div className={css.container}>
-      {contacts.map((contact) => (
-        <Contact
-          key={contact.id}
-          name={contact.name}
-          number={contact.number}
-          onDelete={() => onDelete(contact.id)}
-        />
+      {filteredContacts.map((contact) => (
+        <Contact key={contact.id} id={contact.id} name={contact.name} number={contact.number} />
       ))}
     </div>
   );
